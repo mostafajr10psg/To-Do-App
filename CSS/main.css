@@ -1,0 +1,247 @@
+html {
+  font-size: 62.5%;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+a,
+button,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.completed-task {
+  background-color: #d5d5d5 !important;
+}
+
+.hidden {
+  display: none !important;
+}
+
+:root {
+  --b-rad: 7px;
+  --transition: 0.3s;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-family: system-ui;
+}
+
+main {
+  width: min(76rem, 100%);
+  margin: 5rem 2rem;
+}
+
+form {
+  height: 9rem;
+  padding: 2rem;
+  background-color: #eee;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  border-radius: var(--b-rad);
+}
+
+@media (max-width: 500px) {
+  form {
+    padding: 1.5rem;
+    height: 6.7rem;
+  }
+}
+
+form input[type="text"] {
+  flex: 1;
+  max-width: 60rem;
+  padding-left: 1rem;
+  border: 1px solid #ddd;
+  border-radius: inherit;
+  outline: none;
+  font-size: 2rem;
+  font-family: system-ui;
+}
+
+@media (max-width: 500px) {
+  form input[type="text"] {
+    font-size: 1.6rem;
+  }
+}
+
+form input[type="submit"] {
+  flex: 1;
+  max-width: 10rem;
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  outline: none;
+  border-radius: inherit;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition) background-color;
+}
+
+@media (min-width: 769px) {
+  form input[type="submit"]:hover {
+    background-color: rgb(229 138 4);
+  }
+}
+
+@media (max-width: 500px) {
+  form input[type="submit"] {
+    max-width: 7rem;
+    font-size: 1.1rem;
+  }
+}
+
+.del-all {
+  display: block;
+  padding: 1rem 1.7rem;
+  margin: 3rem 0 0 auto;
+  background-color: #f44336;
+  color: white;
+  border: none;
+  outline: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: var(--transition) background-color;
+}
+
+.del-all:hover {
+  background-color: #d73226;
+}
+
+@media (max-width: 500px) {
+  .del-all {
+    font-size: 1.2rem;
+    padding: 1rem;
+    margin: 2.5rem 0 0 auto;
+  }
+}
+
+.tasks {
+  padding: 2rem;
+  background-color: #e6e6e6;
+  margin-top: 2.5rem;
+  border-radius: var(--b-rad);
+}
+
+@media (max-width: 500px) {
+  .tasks {
+    padding: 1.5rem;
+  }
+}
+
+.tasks .task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.3rem;
+  background-color: white;
+  border-radius: inherit;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition) background-color;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tasks .task:hover {
+  background-color: rgb(255 255 255 / 60%);
+}
+
+.tasks .task:not(:last-of-type) {
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 500px) {
+  .tasks .task:not(:last-of-type) {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.task .task-name {
+  max-width: 40rem;
+  font-size: 2.3rem;
+  outline: none;
+  cursor: text;
+}
+
+@media (max-width: 500px) {
+  .task .task-name {
+    font-size: 1.6rem;
+  }
+}
+
+.task .check-task {
+  display: none;
+  position: absolute;
+  right: 13rem;
+  opacity: 0.3;
+  font-style: italic;
+  font-size: 1.4rem;
+  pointer-events: none;
+}
+
+@media (min-width: 769px) {
+  .task:not(.completed-task):hover .check-task {
+    display: block;
+  }
+}
+
+.task .control-task {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+@media (max-width: 500px) {
+  .task .control-task {
+    gap: 1.7rem;
+  }
+}
+
+.task .control-task .edit {
+  padding: 0.5rem 1.4rem;
+  margin-left: 1rem;
+  background-color: #6277e9;
+  color: white;
+  border: none;
+  outline: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: var(--transition) background-color;
+}
+
+@media (max-width: 500px) {
+  .task .control-task .edit {
+    padding: 0.5rem 1.2rem;
+    font-size: 1.2rem;
+  }
+}
+
+.task .control-task .edit.active {
+  background-color: #37bf37;
+}
+
+.task .control-task .trash {
+  background-color: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.task .control-task .trash i {
+  font-size: 1.5rem;
+  transition: var(--transition);
+}
+
+.task .control-task .trash:hover i {
+  color: #f44336;
+  font-weight: bold;
+}
