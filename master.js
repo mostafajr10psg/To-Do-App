@@ -20,40 +20,18 @@ function updateTasksListLocalSt() {
   localStorage.tasksListLS = JSON.stringify(tasksList);
 }
 
-function handleEditTask() {
-  const editBtns = document.querySelectorAll(".edit");
+function ignoreInteractive(taskEle) {
+  taskEle.querySelector(".edit").setAttribute("disabled", true);
+  taskEle.querySelector(".trash").setAttribute("disabled", true);
+}
 
-  function handleEditBtn(e, taskName) {
-    for (let i = 0; i < editBtns.length; i++) {
-      document.querySelectorAll(".task-name")[i].removeAttribute("contenteditable");
-      editBtns[i].classList.remove("active");
-      editBtns[i].textContent = "Edit";
-    }
+function returnInteractive(taskEle) {
+  taskEle.querySelector(".edit").removeAttribute("disabled");
+  taskEle.querySelector(".trash").removeAttribute("disabled");
+}
 
-    e.target.textContent = "Done";
-    e.target.classList.add("active");
-    taskName.setAttribute("contenteditable", true);
-    taskName.focus();
-  }
-
-  function handleDoneBtn(e, taskName) {
-    for (let task of tasksList) {
-      e.target.closest(".task").dataset.taskId === task.id ? (task.taskName = taskName.textContent) : "";
-    }
-    updateTasksListLocalSt();
-    e.target.textContent = "Edit";
-    e.target.classList.remove("active");
-    taskName.removeAttribute("contenteditable");
-  }
-
-  editBtns.forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      const taskName = e.target.closest(".task").querySelector(".task-name");
-
-      if (e.target.classList.contains("active")) handleDoneBtn(e, taskName);
-      else handleEditBtn(e, taskName);
-    });
-  });
+function getTaskEleById(id) {
+  return document.querySelector(`.task[data-task-id='${id}']`);
 }
 
 let tasksList = [];
@@ -64,12 +42,11 @@ if (localStorage.getItem("tasksListLS")) {
   for (let i = 0; i < tasksList.length; i++) {
     createTasksEles(tasksList[i].id, tasksList[i].taskName);
     if (tasksList[i].completed) {
-      document.querySelector(`.task[data-task-id='${tasksList[i].id}']`).classList.add("completed-task");
+      getTaskEleById(tasksList[i].id).classList.add("completed-task");
+      ignoreInteractive(getTaskEleById(tasksList[i].id));
     }
   }
 }
-
-handleEditTask();
 
 if (taskEles.length > 0) deleteAllBtn.classList.remove("hidden");
 
@@ -94,7 +71,36 @@ deleteAllBtn.addEventListener("click", (e) => {
   e.target.classList.add("hidden");
 });
 
+function handleEditBtn(e) {
+  const editBtns = document.querySelectorAll(".edit");
+  for (let i = 0; i < editBtns.length; i++) {
+    editBtns[i].classList.remove("active");
+    editBtns[i].textContent = "Edit";
+    document.querySelectorAll(".task-name")[i].removeAttribute("contenteditable");
+  }
+
+  const taskName = e.target.closest(".task").querySelector(".task-name");
+  e.target.classList.add("active");
+  e.target.textContent = "Done";
+  taskName.setAttribute("contenteditable", true);
+  taskName.focus();
+}
+
+function handleDoneBtn(e) {
+  const taskName = e.target.closest(".task").querySelector(".task-name");
+  for (let task of tasksList) {
+    e.target.closest(".task").dataset.taskId === task.id ? (task.taskName = taskName.textContent) : "";
+  }
+  e.target.textContent = "Edit";
+  e.target.classList.remove("active");
+  taskName.removeAttribute("contenteditable");
+}
+
 tasksEle.addEventListener("pointerup", (e) => {
+  if (e.target.closest(".edit")) {
+    e.target.classList.contains("active") ? handleDoneBtn(e) : handleEditBtn(e);
+  }
+
   const trashIcon = e.target.closest(".trash");
   if (trashIcon) {
     tasksList = tasksList.filter((task) => task.id !== trashIcon.closest(".task").dataset.taskId);
@@ -112,9 +118,11 @@ function handleCompeltedTask(currentTask) {
       if (task.completed === false) {
         task.completed = true;
         currentTask.classList.add("completed-task");
+        ignoreInteractive(currentTask);
       } else {
         task.completed = false;
         currentTask.classList.remove("completed-task");
+        returnInteractive(currentTask);
       }
     }
   }

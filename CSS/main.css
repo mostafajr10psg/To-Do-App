@@ -15,7 +15,7 @@ input {
 }
 
 .completed-task {
-  background-color: #d5d5d5 !important;
+  opacity: 0.4;
 }
 
 .hidden {
@@ -147,7 +147,7 @@ form input[type="submit"] {
   border-radius: inherit;
   cursor: pointer;
   position: relative;
-  transition: var(--transition) background-color;
+  transition: var(--transition);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -200,6 +200,10 @@ form input[type="submit"] {
   gap: 2.5rem;
 }
 
+.task .control-task:has(.edit[disabled], .trash[disabled]) {
+  cursor: not-allowed;
+}
+
 @media (max-width: 500px) {
   .task .control-task {
     gap: 1.7rem;
@@ -234,6 +238,10 @@ form input[type="submit"] {
   border: none;
   outline: none;
   cursor: pointer;
+}
+
+.task .control-task :where(.edit[disabled], .trash[disabled]) {
+  pointer-events: none;
 }
 
 .task .control-task .trash i {
